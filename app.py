@@ -20,10 +20,10 @@ ZODIAK = [
 
 
 def beranda():
-    st.title("✨ Selamat Datang")
+    st.title(" Welcome To SiBintang 🌟 ")
     st.subheader("Aplikasi Cek Zodiak & Karakter")
     st.write("Cari tahu zodiak dan sifatmu hanya dengan memasukkan tanggal lahir.")
-    st.write("Hasilnya untuk hiburan, ya.")
+    st.write("Hasilnya untuk hiburan, ya❗.")
     if st.button("Mulai cek zodiak", type="primary"):
         st.switch_page(halaman_hitung)
 
@@ -49,7 +49,7 @@ def hitung():
                     break
 
 
-halaman_beranda = st.Page(beranda, title="Beranda", icon="🏠", default=True)
+halaman_beranda = st.Page(beranda, title="Beranda", icon="💌", default=True)
 halaman_hitung = st.Page(hitung, title="Hitung Zodiak", icon="🔮")
 
 st.navigation([halaman_beranda, halaman_hitung]).run()

@@ -19,17 +19,55 @@ ZODIAK = [
 ]
 
 
+def gaya():
+    st.markdown(
+        """
+        <style>
+        .stApp { background: linear-gradient(160deg, #1b1f4b, #4a2a6b, #8a3f73); }
+        [data-testid="stHeader"] { background: transparent; }
+        [data-testid="stSidebar"] { background: #171a40; }
+        [data-testid="stSidebar"] span { color: #ffffff; }
+        [data-testid="stMain"] h1, [data-testid="stMain"] h3,
+        [data-testid="stMain"] p { color: #ffffff; text-align: center; }
+        .stButton { display: flex; justify-content: center; }
+        .stButton button { background: #ffd166; border: none; border-radius: 30px; padding: 10px 32px; }
+        .stButton button p { color: #2b1d4f !important; font-weight: bold; }
+        .kartu { background: #ffffff; border-radius: 20px; padding: 24px; text-align: center; margin-top: 16px; }
+        .kartu h2 { color: #4a2a6b; }
+        .kartu div { color: #333333; font-size: 1.1rem; }
+        .bintang { position: fixed; top: -50px; font-size: 28px; pointer-events: none;
+                   z-index: 999; opacity: 0; animation: jatuh 3s linear forwards; }
+        @keyframes jatuh {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 1; }
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def hujan_bintang():
+    # 30 bintang dengan posisi dan jeda berbeda-beda
+    bintang = "".join(
+        f'<span class="bintang" style="left:{(i * 37) % 100}%; animation-delay:{(i % 10) * 0.2}s">⭐</span>'
+        for i in range(30)
+    )
+    st.markdown(bintang, unsafe_allow_html=True)
+
+
 def beranda():
     st.title("Welcome To SiBintang 🌟")
     st.subheader("Aplikasi Cek Zodiak & Karakter")
+    st.write("♈ ♉ ♊ ♋ ♌ ♍ ♎ ♏ ♐ ♑ ♒ ♓")
     st.write("Cari tahu zodiak dan sifatmu hanya dengan memasukkan tanggal lahir.")
     st.write("Hasilnya untuk hiburan, ya.")
-    if st.button("Mulai cek zodiak", type="primary"):
+    if st.button("Mulai cek zodiak ✨"):
         st.switch_page(halaman_hitung)
 
 
 def hitung():
-    st.title("Cek Zodiak & Karakter")
+    st.title("🔮 Cek Zodiak & Karakter")
     tanggal = st.date_input(
         "Tanggal lahir",
         value=None,
@@ -40,17 +78,22 @@ def hitung():
 
     if st.button("Cek zodiak"):
         if tanggal is None:
-            st.warning("Isi tanggal lahirmu dulu ya❗.")
+            st.warning("Isi tanggal lahirmu dulu ya❗")
         else:
             for nama, bulan, hari, sifat in ZODIAK:
                 if (tanggal.month, tanggal.day) <= (bulan, hari):
-                    st.header(nama)
-                    st.info(f"Sifat: {sifat}")
+                    hujan_bintang()
+                    st.markdown(
+                        f'<div class="kartu"><h2>{nama}</h2><div>{sifat}</div></div>',
+                        unsafe_allow_html=True,
+                    )
                     break
 
+
+st.set_page_config(page_title="SiBintang", page_icon="🌟")
+gaya()
 
 halaman_beranda = st.Page(beranda, title="Beranda", icon="💌", default=True)
 halaman_hitung = st.Page(hitung, title="Hitung Zodiak", icon="🔮")
 
-st.set_page_config(page_title="SiBintang", page_icon="🌟")
 st.navigation([halaman_beranda, halaman_hitung]).run()
